@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-033134-F4DA-ToliasDornheimVorbergerKineticOddMoments",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove the kinetic odd-frequency moment formula conjectured for the interacting uniform electron gas, in the following three-dimensional momentum-space model. A configuration is $P=(P_1,\\ldots,P_N)\\in(\\mathbb R^3)^N$, and the operators act on complex-valued functions $\\psi$ of $P$. Define the momentum shifts and density operators by\n\n$$(S_{j,v}\\psi)(P)=\\psi(P_1,\\ldots,P_j+v,\\ldots,P_N),\\qquad \\rho_\\pm=\\sum_{j=1}^{N} S_{j,\\pm\\hbar\\mathbf q}.$$\n\nUse the pure kinetic prescription in Eq. (9), with kinetic energy operator $K$ and commutator iteration $\\delta$ given by\n\n$$(K\\psi)(P)=\\left(\\sum_{j=1}^{N}\\frac{\\|P_j\\|^2}{2m}\\right)\\psi(P),\\qquad \\delta(X)=XK-KX.$$\n\nFor every $k\\ge 0$ and every integer split $0\\le\\ell\\le 2k+1$, form\n\n$$C_{k,\\ell}=[\\delta^{2k+1-\\ell}(\\rho_+),\\,\\delta^\\ell(\\rho_-)],\\qquad [X,Y]=XY-YX.$$\n\nWrite $Q=\\|\\mathbf q\\|$, $a=\\hbar^2Q^2/(2m)$ and $b_j(P)=(\\hbar/m)\\langle\\mathbf q,P_j\\rangle$. Show that $C_{k,\\ell}$ acts by multiplication by\n\n$$F_{k,\\ell}(P)=(-1)^\\ell\\sum_{j=1}^{N}\\bigl[(b_j(P)+a)^{2k+1}-(b_j(P)-a)^{2k+1}\\bigr].$$\n\nFor every measure $\\nu$ satisfying the assumptions below, use $\\nu$ as the exact equilibrium momentum law in this model and let $\\mu_{2i}=N^{-1}\\sum_{j=1}^{N}\\int\\|P_j\\|^{2i}\\,\\mathrm d\\nu(P)$ be its per-particle radial moment. Show that the normalized expectation of the commutator, which represents the pure kinetic contribution of order $2k+1$, is\n\n$$(-1)^{k+\\ell+1}\\frac{\\hbar}{2N}\\left(\\frac{\\mathrm i}{\\hbar}\\right)^{2k+2}\\int F_{k,\\ell}(P)\\,\\mathrm d\\nu(P)=\\left(\\frac{\\hbar Q^2}{2m}\\right)^{2k+1}\\frac{1}{2k+2}\\sum_{i=0}^{k}\\binom{2k+2}{2i+1}\\left(\\frac{2}{\\hbar Q}\\right)^{2i}\\mu_{2i}.$$",
+          "title": "Tolias–Dornheim–Vorberger conjecture on the kinetic contribution to odd frequency moments",
+          "value": "The formula reduces the pure kinetic contribution at every odd order to finitely many radial moments of the exact equilibrium momentum distribution."
+        },
+        "zh": {
+          "statement": "在下述三维动量空间模型中，证明原论文对相互作用均匀电子气提出的奇数阶频率矩动能贡献公式。动量构型为 $P=(P_1,\\ldots,P_N)\\in(\\mathbb R^3)^N$，算符作用于构型的复值函数 $\\psi$。定义动量平移与微观密度算符\n\n$$(S_{j,v}\\psi)(P)=\\psi(P_1,\\ldots,P_j+v,\\ldots,P_N),\\qquad \\rho_\\pm=\\sum_{j=1}^{N} S_{j,\\pm\\hbar\\mathbf q}.$$\n\n按式 (9) 取纯动能贡献，动能算符 $K$ 和对易迭代 $\\delta$ 定义为\n\n$$(K\\psi)(P)=\\left(\\sum_{j=1}^{N}\\frac{\\|P_j\\|^2}{2m}\\right)\\psi(P),\\qquad \\delta(X)=XK-KX.$$\n\n对每个 $k\\ge 0$ 和每个满足 $0\\le\\ell\\le 2k+1$ 的整数拆分，令\n\n$$C_{k,\\ell}=[\\delta^{2k+1-\\ell}(\\rho_+),\\,\\delta^\\ell(\\rho_-)],\\qquad [X,Y]=XY-YX.$$\n\n记 $Q=\\|\\mathbf q\\|$、$a=\\hbar^2Q^2/(2m)$、$b_j(P)=(\\hbar/m)\\langle\\mathbf q,P_j\\rangle$。证明 $C_{k,\\ell}$ 是如下函数给出的乘法算符\n\n$$F_{k,\\ell}(P)=(-1)^\\ell\\sum_{j=1}^{N}\\bigl[(b_j(P)+a)^{2k+1}-(b_j(P)-a)^{2k+1}\\bigr].$$\n\n对每个满足下列假设的测度 $\\nu$，在模型中以 $\\nu$ 表示精确平衡态动量分布，并记其每粒子径向矩为 $\\mu_{2i}=N^{-1}\\sum_{j=1}^{N}\\int\\|P_j\\|^{2i}\\,\\mathrm d\\nu(P)$。证明对易子的归一化期望，即 $2k+1$ 阶频率矩的纯动能贡献，满足下式。\n\n$$(-1)^{k+\\ell+1}\\frac{\\hbar}{2N}\\left(\\frac{\\mathrm i}{\\hbar}\\right)^{2k+2}\\int F_{k,\\ell}(P)\\,\\mathrm d\\nu(P)=\\left(\\frac{\\hbar Q^2}{2m}\\right)^{2k+1}\\frac{1}{2k+2}\\sum_{i=0}^{k}\\binom{2k+2}{2i+1}\\left(\\frac{2}{\\hbar Q}\\right)^{2i}\\mu_{2i}.$$",
+          "title": "Tolias–Dornheim–Vorberger 关于奇数阶频率矩动能贡献的猜想",
+          "value": "该公式把任意奇数阶频率矩的纯动能贡献化为精确平衡态动量分布的有限个径向矩。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Panagiotis Tolias",
+          "Tobias Dornheim",
+          "Jan Vorberger"
+        ],
+        "locator": "arXiv:2508.17810v1, §3.1, p. 5, the conjecture after Eq. (15), stated in Eq. (16) and restated in Eq. (17). See also §2.1, p. 3, Eqs. (4) and (9).",
+        "path": "README.md",
+        "prior_credit": "Tolias, Dornheim and Vorberger derive the all-order formula for the noninteracting gas in Eq. (15) and check the interacting kinetic formula for k = 0, 1, 2, 3 in Eqs. (18)–(21). TrureTuring proves the all-order and all-split identity in the specified three-dimensional momentum model in OddMoment.result at the cited fixed revision.",
+        "revision": "163177ee67adbd0b470172e8bd4998fbb1459ceb",
+        "sha256": "a81a89bc2fa6c8e5c91c453d20d82ad6d4e0090d05b5983e54f3f86ffe5b6688"
+      },
+      "state": "preparing",
+      "target_digest": "b35b0b9e8c1e3a2d90b1eb8bf0787fdc5df3d6d112c8fe138bc0f3573c7953d2"
+    }
+  }
 }
