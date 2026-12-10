@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin N labels the same particles as j from 1 to N. With N equal to one both density operators are single translations.",
+      "clause": "configuration-and-density",
+      "conclusion": "The plus density pulls back by positive momentum increments and corresponds to the paper's negative position exponential. The minus density uses the opposite shift.",
+      "definitions": "The function space consists of all complex-valued functions of a configuration. A shift is pullback along a single-coordinate translation and rho plus and minus are the sums for the respective signed shifts.",
+      "dependencies": "Mathlib's EuclideanSpace, Function.update, LinearMap.funLeft and finite sums realize the momentum-space formulas in the manuscript.",
+      "hypotheses": "The operator formulas use one common wave vector and Planck constant. They apply before any equilibrium-measure, rotation or integrability hypothesis enters.",
+      "nonvacuity": "Take one particle and a nonzero real wave vector. Both translations are defined on constant functions and on functions that depend on the particle momentum.",
+      "quantifiers": "For each positive natural particle count N, the configuration has one three-dimensional momentum for each particle. A shift is defined for every index j and every real three-vector v.",
+      "scope_and_credit": "Section 3.2, page 5 supplies the microscopic density and its conjugate. The pullback on all configuration functions specifies the formal momentum realization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero momentum component gives zero for its energy summand. Zero iterations act as the identity on the input density operator.",
+      "clause": "kinetic-and-commutation",
+      "conclusion": "The displayed K and delta fix the energy multiplier and commutation direction used in both the operator equality and its equilibrium expectation.",
+      "definitions": "K is multiplication by the sum of squared momenta divided by twice the mass. Delta takes X times K minus K times X, with the commuted operator first.",
+      "dependencies": "Mathlib's LinearMap.mulLeft provides multiplication by the real energy embedded in the complex scalars, and endomorphism multiplication provides composition.",
+      "hypotheses": "The positive common mass makes the physical kinetic energy denominator nonzero. Replacing Hamiltonian nests by K is the paper's pure kinetic prescription.",
+      "nonvacuity": "For one particle of mass one and momentum of norm one, the energy multiplier is one half, so the multiplication rule is substantive.",
+      "quantifiers": "K and delta are defined uniformly for each positive particle count and each allowed common mass, on all the configuration functions and endomorphisms indicated.",
+      "scope_and_credit": "Equation (9) uses the kinetic prescription in section 2.1. The target adopts exactly that contribution with the original equilibrium law as an input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to zero the legal splits are zero and one. At either extreme of any split exactly one of the two inner sequences of nests has length zero.",
+      "clause": "particle-and-split-domain",
+      "conclusion": "Every allowed parameter choice yields both the operator assertion and the conditional integral assertion. An all-order or all-split quantifier remains explicit.",
+      "definitions": "The Nat type provides k and ell at least zero, and EuclideanSpace over Fin 3 specifies the wave vector domain. The manuscript states positivity and nonzero q explicitly.",
+      "dependencies": "Mathlib's natural numbers implement bounded subtraction without truncation on the stated split range, and the norm of the nonzero Euclidean q is positive.",
+      "hypotheses": "The target includes N at least one, strictly positive hbar and m, a nonzero q, and the split bound. Its measure hypotheses appear in a separate inner implication.",
+      "nonvacuity": "N equal to one, hbar and m equal to one, q equal to the first coordinate vector, and k and ell equal to zero give a simultaneous admissible choice.",
+      "quantifiers": "N is a positive natural number and k and ell are naturals. The legal splits satisfy ell at most 2k+1. The two physical constants are real and the wave vector has three real coordinates.",
+      "scope_and_credit": "Equation (2) fixes the split and Eq. (16) quantifies every nonnegative k. The three-dimensional common-mass model makes the physical setting explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ell equal to zero the minus density is untouched. At ell equal to 2k+1 the plus density is untouched, as required by zero-fold iteration.",
+      "clause": "split-commutator",
+      "conclusion": "The target's function iterates specify a total of 2k+1 kinetic nests in the order required by the split in the paper.",
+      "definitions": "The first entry is the plus density after 2k+1 minus ell iterations and the second is the minus density after ell. The outer bracket uses XY minus YX.",
+      "dependencies": "Function iteration and the associative-ring bracket on complex-linear endomorphisms implement the two nested arguments and their outer difference.",
+      "hypotheses": "The outer order, kinetic replacement and split bound apply here. Probability and moment assumptions enter only when the scalar expectation is formed.",
+      "nonvacuity": "For k equal to zero either legal split leaves one genuine kinetic commutator and one untouched density in the outer bracket.",
+      "quantifiers": "For every nonnegative order parameter and each integer split from zero through 2k+1, the target forms the indicated commutator on the configuration functions.",
+      "scope_and_credit": "Equation (2) assigns the nests to the density and its conjugate, and Eq. (9) specializes to the pure kinetic prescription.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to zero the multiplier is (-1)^ell times 2Na, agreeing at ell equal to zero with the positive unnormalized value in Eq. (18).",
+      "clause": "operator-multiplier",
+      "conclusion": "C equals multiplication by the real F embedded in the complex values. F sums the plus-power minus minus-power term with common sign (-1)^ell.",
+      "definitions": "The recoil scalar a is hbar squared times the squared wave-vector norm over twice the mass. The signed directional term b_j is hbar over mass times the real inner product.",
+      "dependencies": "The definitions of a, b and F are in frozen Target.lean lines 37 through 48. Mathlib supplies the real inner product and the complex scalar embedding.",
+      "hypotheses": "The same parameter and split assumptions as those for the commutator apply. The multiplier is asserted before the quantifier on equilibrium measures.",
+      "nonvacuity": "For N equal to one, positive constants, and a nonzero wave vector the first-order multiplier is a nonzero scalar for both legal splits.",
+      "quantifiers": "The operator equality holds for every admissible N, hbar, m, q, k and ell, and therefore acts on every complex-valued argument at every configuration.",
+      "scope_and_credit": "This pointwise operator identity specifies the momentum-space calculation behind the averaged Eq. (17). Its explicit multiplier is part of the formal realization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to zero the top integrands are constant one and hence integrable under probability. At higher k finiteness is required for each particle separately.",
+      "clause": "equilibrium-measure",
+      "conclusion": "The second target conjunct is the normalized expectation identity under these three hypotheses, with a single probability measure governing all particle momenta.",
+      "definitions": "IsProbabilityMeasure encodes total mass one. IsIsotropic demands measure preservation under every determinant-one real linear isometry applied to all momenta simultaneously. FiniteTopMoment requires integrability of each particle norm to the power 2k.",
+      "dependencies": "Frozen Target.lean lines 50 through 62 specify the determinant, simultaneous transformation and moment integrability with Mathlib's measure theory.",
+      "hypotheses": "The measure is the input equilibrium momentum law. The required finite order is 2k and each lower even moment used by the conclusion is finite under probability and that bound.",
+      "nonvacuity": "The Dirac probability law at the configuration of all zero momenta is rotation invariant and has the required finite moments for every k.",
+      "quantifiers": "For every joint probability measure on configurations, the integral claim takes invariance for every common proper rotation and integrability for every particle.",
+      "scope_and_credit": "The paper uses the exact equilibrium momentum distribution and isotropic averages in its three-dimensional setting. The frozen target makes these model assumptions explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i equal to zero the integrand is one and the particle average is one. At i equal to k the required integrability is the top-moment hypothesis itself.",
+      "clause": "radial-moment",
+      "conclusion": "The frozen quantity momentumMoment is the manuscript's mu with subscript 2i, corresponding to the exact per-particle equilibrium average in Eq. (16).",
+      "definitions": "The definition integrates the real norm raised to 2i with respect to the joint law, sums over all particles, and divides by N.",
+      "dependencies": "Mathlib's real Bochner integral and finite sums implement the radial moment. The probability and top-moment hypotheses govern their use in the identity.",
+      "hypotheses": "Probability, positive particle count, and finite top radial moments ensure the lower integrals are finite. Simultaneous rotation supports the directional-to-radial comparison.",
+      "nonvacuity": "The all-zero Dirac law gives a well-defined zero moment for positive i and zeroth moment one, illustrating both ends of the range.",
+      "quantifiers": "For each index i used in the finite sum, from zero through k, the radial moment is the same per-particle average over N labeled momentum coordinates.",
+      "scope_and_credit": "Section 3.1 uses moments of the exact equilibrium distribution for the interacting case. The normalization is per particle in the frozen statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to zero the sum is the sole i equal to zero term. Its binomial factor cancels the denominator 2 and the moment is one, giving Eq. (5).",
+      "clause": "normalized-identity",
+      "conclusion": "The normalized integral equals the recoil power times the coefficient sum with binomial coefficient (2k+2 choose 2i+1), exponent 2i and radial moment mu_2i. The result is independent of ell.",
+      "definitions": "The prefactor has sign (-1)^(k+ell+1), factor hbar/(2N), and the imaginary unit over hbar to power 2k+2. The right side uses Q equal to the wave-vector norm.",
+      "dependencies": "Frozen Target.lean lines 68 through 76 implement the complex prefactor and finite real sum. Lines 85 through 87 cast the real quantities into the complex equality.",
+      "hypotheses": "N, hbar, m and Q are positive under the stated assumptions. The top radial moment makes the lower terms integrable and the split condition keeps the signs and nest counts aligned.",
+      "nonvacuity": "A positive choice of constants and a nonzero wave vector gives a positive recoil term for the Dirac law at the zero configuration, at every order.",
+      "quantifiers": "The normalized identity holds for every admissible order and split and for each qualifying joint probability measure. The right side runs over indices zero through k inclusive.",
+      "scope_and_credit": "Equations (4) and (9) supply the normalization and Eqs. (16) and (17) the conjectured result. The authors check k equal to zero through three in Eqs. (18) through (21).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "be3e47aa4c027351ab05972c73d389d674e6822c0acf443a13a1a7e9aa383e4f",
+  "repository": "lean4human/L4H-20261210-033134-F4DA-ToliasDornheimVorbergerKineticOddMoments",
+  "reviewer_operation": "site-review-eqwFPDnXCGw1pCS8KfMqQJaIqEB9nUPs9MG3cNXBDUc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement supplies all operator definitions, the admissible parameters and split, the multiplication identity, the joint-law conditions and radial moment, and the normalized coefficient sum. The eight clauses anchor that full content in README.md and Target.lean, including both target conjuncts and the Eq. (9) normalization that connects the source conjecture's Eqs. (16) and (17).",
+  "source_digest": "a81a89bc2fa6c8e5c91c453d20d82ad6d4e0090d05b5983e54f3f86ffe5b6688",
+  "target_id": "proposition"
+}

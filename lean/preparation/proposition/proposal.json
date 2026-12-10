@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove the kinetic odd-frequency moment formula conjectured for the interacting uniform electron gas, in the following three-dimensional momentum-space model. A configuration is $P=(P_1,\\ldots,P_N)\\in(\\mathbb R^3)^N$, and the operators act on complex-valued functions $\\psi$ of $P$. Define the momentum shifts and density operators by\n\n$$(S_{j,v}\\psi)(P)=\\psi(P_1,\\ldots,P_j+v,\\ldots,P_N),\\qquad \\rho_\\pm=\\sum_{j=1}^{N} S_{j,\\pm\\hbar\\mathbf q}.$$",
+      "id": "configuration-and-density",
+      "lean_fragment": "noncomputable def ToliasOddMoment.shift {N : ℕ} (j : Fin N)\n    (v : EuclideanSpace ℝ (Fin 3)) :\n    Module.End ℂ ((Fin N → EuclideanSpace ℝ (Fin 3)) → ℂ) :=\n  LinearMap.funLeft ℂ ℂ (fun P => Function.update P j (P j + v))\n\nnoncomputable def ToliasOddMoment.rho {N : ℕ} (hbar : ℝ) (q : EuclideanSpace ℝ (Fin 3)) :\n    Module.End ℂ ((Fin N → EuclideanSpace ℝ (Fin 3)) → ℂ) :=\n  ∑ j : Fin N, ToliasOddMoment.shift j (hbar • q)\n\nnoncomputable def ToliasOddMoment.rhoDag {N : ℕ} (hbar : ℝ) (q : EuclideanSpace ℝ (Fin 3)) :\n    Module.End ℂ ((Fin N → EuclideanSpace ℝ (Fin 3)) → ℂ) :=\n  ∑ j : Fin N, ToliasOddMoment.shift j (-(hbar • q))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the pure kinetic prescription in Eq. (9), with kinetic energy operator $K$ and commutator iteration $\\delta$ given by\n\n$$(K\\psi)(P)=\\left(\\sum_{j=1}^{N}\\frac{\\|P_j\\|^2}{2m}\\right)\\psi(P),\\qquad \\delta(X)=XK-KX.$$",
+      "id": "kinetic-and-commutation",
+      "lean_fragment": "noncomputable def ToliasOddMoment.energy {N : ℕ} (m : ℝ)\n    (P : Fin N → EuclideanSpace ℝ (Fin 3)) : ℝ :=\n  ∑ j : Fin N, ‖P j‖ ^ 2 / (2 * m)\n\nnoncomputable def ToliasOddMoment.kinetic {N : ℕ} (m : ℝ) :\n    Module.End ℂ ((Fin N → EuclideanSpace ℝ (Fin 3)) → ℂ) :=\n  LinearMap.mulLeft ℂ (fun P => (ToliasOddMoment.energy m P : ℂ))\n\nnoncomputable def ToliasOddMoment.delta {N : ℕ} (m : ℝ)\n    (X : Module.End ℂ ((Fin N → EuclideanSpace ℝ (Fin 3)) → ℂ)) :\n    Module.End ℂ ((Fin N → EuclideanSpace ℝ (Fin 3)) → ℂ) :=\n  X * ToliasOddMoment.kinetic m - ToliasOddMoment.kinetic m * X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take an integer $N\\ge1$, $\\hbar>0$, a common particle mass $m>0$ and a nonzero wave vector $\\mathbf q\\in\\mathbb R^3$. The order parameter $k$ is a nonnegative integer. For the integral identity, $\\nu$ is a probability measure on $(\\mathbb R^3)^N$ invariant under simultaneous rotations $P_j\\mapsto RP_j$ for every $R\\in\\mathrm{SO}(3)$, and $\\int\\|P_j\\|^{2k}\\,\\mathrm d\\nu(P)<\\infty$ for each $j$.",
+      "id": "particle-and-split-domain",
+      "lean_fragment": "  ∀ (N : ℕ), 1 ≤ N → ∀ (hbar m : ℝ), 0 < hbar → 0 < m →\n  ∀ (q : EuclideanSpace ℝ (Fin 3)), q ≠ 0 → ∀ (k ell : ℕ), ell ≤ 2 * k + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $k\\ge 0$ and every integer split $0\\le\\ell\\le 2k+1$, form\n\n$$C_{k,\\ell}=[\\delta^{2k+1-\\ell}(\\rho_+),\\,\\delta^\\ell(\\rho_-)],\\qquad [X,Y]=XY-YX.$$",
+      "id": "split-commutator",
+      "lean_fragment": "noncomputable def ToliasOddMoment.C {N : ℕ} (hbar m : ℝ) (q : EuclideanSpace ℝ (Fin 3))\n    (k ell : ℕ) : Module.End ℂ ((Fin N → EuclideanSpace ℝ (Fin 3)) → ℂ) :=\n  Bracket.bracket ((ToliasOddMoment.delta m)^[2 * k + 1 - ell] (ToliasOddMoment.rho (N := N) hbar q))\n    ((ToliasOddMoment.delta m)^[ell] (ToliasOddMoment.rhoDag (N := N) hbar q))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $Q=\\|\\mathbf q\\|$, $a=\\hbar^2Q^2/(2m)$ and $b_j(P)=(\\hbar/m)\\langle\\mathbf q,P_j\\rangle$. Show that $C_{k,\\ell}$ acts by multiplication by\n\n$$F_{k,\\ell}(P)=(-1)^\\ell\\sum_{j=1}^{N}\\bigl[(b_j(P)+a)^{2k+1}-(b_j(P)-a)^{2k+1}\\bigr].$$",
+      "id": "operator-multiplier",
+      "lean_fragment": "    ToliasOddMoment.C (N := N) hbar m q k ell =\n      LinearMap.mulLeft ℂ (fun P => (ToliasOddMoment.F hbar m q k ell P : ℂ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take an integer $N\\ge1$, $\\hbar>0$, a common particle mass $m>0$ and a nonzero wave vector $\\mathbf q\\in\\mathbb R^3$. The order parameter $k$ is a nonnegative integer. For the integral identity, $\\nu$ is a probability measure on $(\\mathbb R^3)^N$ invariant under simultaneous rotations $P_j\\mapsto RP_j$ for every $R\\in\\mathrm{SO}(3)$, and $\\int\\|P_j\\|^{2k}\\,\\mathrm d\\nu(P)<\\infty$ for each $j$.",
+      "id": "equilibrium-measure",
+      "lean_fragment": "    ∀ (ν : Measure (Fin N → EuclideanSpace ℝ (Fin 3))), IsProbabilityMeasure ν →\n      ToliasOddMoment.IsIsotropic ν → ToliasOddMoment.FiniteTopMoment ν k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every measure $\\nu$ satisfying the assumptions below, use $\\nu$ as the exact equilibrium momentum law in this model and let $\\mu_{2i}=N^{-1}\\sum_{j=1}^{N}\\int\\|P_j\\|^{2i}\\,\\mathrm d\\nu(P)$ be its per-particle radial moment. Show that the normalized expectation of the commutator, which represents the pure kinetic contribution of order $2k+1$, is",
+      "id": "radial-moment",
+      "lean_fragment": "noncomputable def ToliasOddMoment.momentumMoment {N : ℕ}\n    (ν : Measure (Fin N → EuclideanSpace ℝ (Fin 3))) (i : ℕ) : ℝ :=\n  (N : ℝ)⁻¹ * ∑ j : Fin N, ∫ P, ‖P j‖ ^ (2 * i) ∂ν",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$(-1)^{k+\\ell+1}\\frac{\\hbar}{2N}\\left(\\frac{\\mathrm i}{\\hbar}\\right)^{2k+2}\\int F_{k,\\ell}(P)\\,\\mathrm d\\nu(P)=\\left(\\frac{\\hbar Q^2}{2m}\\right)^{2k+1}\\frac{1}{2k+2}\\sum_{i=0}^{k}\\binom{2k+2}{2i+1}\\left(\\frac{2}{\\hbar Q}\\right)^{2i}\\mu_{2i}.$$",
+      "id": "normalized-identity",
+      "lean_fragment": "      ToliasOddMoment.prefactor N k ell hbar *\n          (∫ P, ToliasOddMoment.F hbar m q k ell P ∂ν : ℝ) =\n        (ToliasOddMoment.formula hbar m q ν k : ℂ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-163177ee67adbd0b470172e8bd4998fbb1459ceb",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states a split-commutator multiplication identity and the resulting normalized formula at every odd order in the three-dimensional momentum-space realization.",
+      "credit": "Panagiotis Tolias, Tobias Dornheim and Jan Vorberger proposed the interacting identity and checked the first four odd orders. The fixed TrureTuring declaration proves the two assertions in the formal momentum-space model.",
+      "motivation": "The kinetic part of each odd dynamic-structure-factor frequency moment gives a finite relation to the exact equilibrium momentum distribution of the interacting gas.",
+      "statement": "Prove the kinetic odd-frequency moment formula conjectured for the interacting uniform electron gas, in the following three-dimensional momentum-space model. A configuration is $P=(P_1,\\ldots,P_N)\\in(\\mathbb R^3)^N$, and the operators act on complex-valued functions $\\psi$ of $P$. Define the momentum shifts and density operators by\n\n$$(S_{j,v}\\psi)(P)=\\psi(P_1,\\ldots,P_j+v,\\ldots,P_N),\\qquad \\rho_\\pm=\\sum_{j=1}^{N} S_{j,\\pm\\hbar\\mathbf q}.$$\n\nUse the pure kinetic prescription in Eq. (9), with kinetic energy operator $K$ and commutator iteration $\\delta$ given by\n\n$$(K\\psi)(P)=\\left(\\sum_{j=1}^{N}\\frac{\\|P_j\\|^2}{2m}\\right)\\psi(P),\\qquad \\delta(X)=XK-KX.$$\n\nFor every $k\\ge 0$ and every integer split $0\\le\\ell\\le 2k+1$, form\n\n$$C_{k,\\ell}=[\\delta^{2k+1-\\ell}(\\rho_+),\\,\\delta^\\ell(\\rho_-)],\\qquad [X,Y]=XY-YX.$$\n\nWrite $Q=\\|\\mathbf q\\|$, $a=\\hbar^2Q^2/(2m)$ and $b_j(P)=(\\hbar/m)\\langle\\mathbf q,P_j\\rangle$. Show that $C_{k,\\ell}$ acts by multiplication by\n\n$$F_{k,\\ell}(P)=(-1)^\\ell\\sum_{j=1}^{N}\\bigl[(b_j(P)+a)^{2k+1}-(b_j(P)-a)^{2k+1}\\bigr].$$\n\nFor every measure $\\nu$ satisfying the assumptions below, use $\\nu$ as the exact equilibrium momentum law in this model and let $\\mu_{2i}=N^{-1}\\sum_{j=1}^{N}\\int\\|P_j\\|^{2i}\\,\\mathrm d\\nu(P)$ be its per-particle radial moment. Show that the normalized expectation of the commutator, which represents the pure kinetic contribution of order $2k+1$, is\n\n$$(-1)^{k+\\ell+1}\\frac{\\hbar}{2N}\\left(\\frac{\\mathrm i}{\\hbar}\\right)^{2k+2}\\int F_{k,\\ell}(P)\\,\\mathrm d\\nu(P)=\\left(\\frac{\\hbar Q^2}{2m}\\right)^{2k+1}\\frac{1}{2k+2}\\sum_{i=0}^{k}\\binom{2k+2}{2i+1}\\left(\\frac{2}{\\hbar Q}\\right)^{2i}\\mu_{2i}.$$",
+      "title": "Tolias–Dornheim–Vorberger conjecture on the kinetic contribution to odd frequency moments"
+    },
+    "zh": {
+      "contribution": "冻结目标刻画三维动量空间模型中任意合法拆分的对易子乘子，并陈述该乘子在给定平衡态动量律下的归一化积分公式。",
+      "credit": "Panagiotis Tolias、Tobias Dornheim 和 Jan Vorberger 提出相互作用情形的猜想并核验前四个奇数阶。固定版本的 TrureTuring 声明给出该模型中两项义务的完整证明。",
+      "motivation": "原题把相互作用均匀电子气各奇数阶动结构因子频率矩的纯动能项，与精确平衡态动量分布的有限个径向矩联系起来。",
+      "statement": "在下述三维动量空间模型中，证明原论文对相互作用均匀电子气提出的奇数阶频率矩动能贡献公式。动量构型为 $P=(P_1,\\ldots,P_N)\\in(\\mathbb R^3)^N$，算符作用于构型的复值函数 $\\psi$。定义动量平移与微观密度算符\n\n$$(S_{j,v}\\psi)(P)=\\psi(P_1,\\ldots,P_j+v,\\ldots,P_N),\\qquad \\rho_\\pm=\\sum_{j=1}^{N} S_{j,\\pm\\hbar\\mathbf q}.$$\n\n按式 (9) 取纯动能贡献，动能算符 $K$ 和对易迭代 $\\delta$ 定义为\n\n$$(K\\psi)(P)=\\left(\\sum_{j=1}^{N}\\frac{\\|P_j\\|^2}{2m}\\right)\\psi(P),\\qquad \\delta(X)=XK-KX.$$\n\n对每个 $k\\ge 0$ 和每个满足 $0\\le\\ell\\le 2k+1$ 的整数拆分，令\n\n$$C_{k,\\ell}=[\\delta^{2k+1-\\ell}(\\rho_+),\\,\\delta^\\ell(\\rho_-)],\\qquad [X,Y]=XY-YX.$$\n\n记 $Q=\\|\\mathbf q\\|$、$a=\\hbar^2Q^2/(2m)$、$b_j(P)=(\\hbar/m)\\langle\\mathbf q,P_j\\rangle$。证明 $C_{k,\\ell}$ 是如下函数给出的乘法算符\n\n$$F_{k,\\ell}(P)=(-1)^\\ell\\sum_{j=1}^{N}\\bigl[(b_j(P)+a)^{2k+1}-(b_j(P)-a)^{2k+1}\\bigr].$$\n\n对每个满足下列假设的测度 $\\nu$，在模型中以 $\\nu$ 表示精确平衡态动量分布，并记其每粒子径向矩为 $\\mu_{2i}=N^{-1}\\sum_{j=1}^{N}\\int\\|P_j\\|^{2i}\\,\\mathrm d\\nu(P)$。证明对易子的归一化期望，即 $2k+1$ 阶频率矩的纯动能贡献，满足下式。\n\n$$(-1)^{k+\\ell+1}\\frac{\\hbar}{2N}\\left(\\frac{\\mathrm i}{\\hbar}\\right)^{2k+2}\\int F_{k,\\ell}(P)\\,\\mathrm d\\nu(P)=\\left(\\frac{\\hbar Q^2}{2m}\\right)^{2k+1}\\frac{1}{2k+2}\\sum_{i=0}^{k}\\binom{2k+2}{2i+1}\\left(\\frac{2}{\\hbar Q}\\right)^{2i}\\mu_{2i}.$$",
+      "title": "Tolias–Dornheim–Vorberger 关于奇数阶频率矩动能贡献的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-033134-F4DA-ToliasDornheimVorbergerKineticOddMoments",
+  "review_scope": {
+    "boundary_cases": "Both zero-fold-iteration endpoints of the split are included. At k equal to zero the sum has one term and the probability normalization gives the first moment in Eq. (5). Positive N, m, hbar and Q justify all divisions.",
+    "correspondence": {
+      "conclusion": "The target gives equality of the split commutator with the displayed multiplication operator, and equality of its normalized integral with the finite even-radial-moment sum for all admissible inputs.",
+      "correspondence": "The first conjunct realizes the operator whose expectation occurs in Eq. (17). Multiplication by the Eq. (9) prefactor turns that expectation into the Eq. (16) expression. The integrated per-particle radial moment is the manuscript's mu_(2i).",
+      "definitions": "Equations (2), (4) and (9) fix the split and its normalization. The page 5 operator conventions are realized on momentum configurations by single-particle shifts and multiplication by kinetic energy.",
+      "hypotheses": "The model uses positive N, hbar and common mass, a nonzero three-dimensional wave vector and legal natural order and split indices. The integral uses a jointly rotation-invariant probability law with finite top radial moments for each particle.",
+      "reviewer": "site-review-eqwFPDnXCGw1pCS8KfMqQJaIqEB9nUPs9MG3cNXBDUc",
+      "scope": "The scope is the three-dimensional nonrelativistic momentum model and the pure kinetic contribution with the exact equilibrium law supplied as input. The paper's separate phase-diagram, dimension, polarization, species and statistics questions have separate source coordinates.",
+      "source_statement": "In arXiv:2508.17810v1, section 3.1, page 5 after Eq. (15), the authors give the interacting-gas conjecture as Eq. (16) and its unnormalized commutator form as Eq. (17)."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its domain, shift, bracket, finite sums, rotation and integrability predicates are stated explicitly. The separate proof citation resolves TrureTuring at its pinned revision in paper-proof CI.",
+    "domains": "Natural positive N, natural k and bounded natural ell range over the manuscript's integers. The vector and energy data are real and the operators act on complex-valued functions. The moment integral is over the configuration measure.",
+    "nonvacuity": "For N equal to one, hbar and m equal to one, the first coordinate vector as q, and the Dirac probability measure at zero, the hypotheses hold for every order and each legal split.",
+    "preparer": "site-publication-163177ee67adbd0b470172e8bd4998fbb1459ceb",
+    "reviewer": "site-review-eqwFPDnXCGw1pCS8KfMqQJaIqEB9nUPs9MG3cNXBDUc",
+    "source_sha256": "a81a89bc2fa6c8e5c91c453d20d82ad6d4e0090d05b5983e54f3f86ffe5b6688",
+    "target_digest": "b35b0b9e8c1e3a2d90b1eb8bf0787fdc5df3d6d112c8fe138bc0f3573c7953d2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Panagiotis Tolias",
+      "Tobias Dornheim",
+      "Jan Vorberger"
+    ],
+    "locator": "arXiv:2508.17810v1, §3.1, p. 5, the conjecture after Eq. (15), stated in Eq. (16) and restated in Eq. (17). See also §2.1, p. 3, Eqs. (4) and (9).",
+    "path": "README.md",
+    "prior_credit": "Tolias, Dornheim and Vorberger derive the all-order formula for the noninteracting gas in Eq. (15) and check the interacting kinetic formula for k = 0, 1, 2, 3 in Eqs. (18)–(21). TrureTuring proves the all-order and all-split identity in the specified three-dimensional momentum model in OddMoment.result at the cited fixed revision.",
+    "revision": "163177ee67adbd0b470172e8bd4998fbb1459ceb",
+    "sha256": "a81a89bc2fa6c8e5c91c453d20d82ad6d4e0090d05b5983e54f3f86ffe5b6688"
+  },
+  "source_digest": "a81a89bc2fa6c8e5c91c453d20d82ad6d4e0090d05b5983e54f3f86ffe5b6688",
+  "sources": {
+    "README.md": {
+      "sha256": "a81a89bc2fa6c8e5c91c453d20d82ad6d4e0090d05b5983e54f3f86ffe5b6688"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators RealInnerProductSpace\nopen MeasureTheory\n\nnoncomputable def ToliasOddMoment.shift {N : ℕ} (j : Fin N)\n    (v : EuclideanSpace ℝ (Fin 3)) :\n    Module.End ℂ ((Fin N → EuclideanSpace ℝ (Fin 3)) → ℂ) :=\n  LinearMap.funLeft ℂ ℂ (fun P => Function.update P j (P j + v))\n\nnoncomputable def ToliasOddMoment.rho {N : ℕ} (hbar : ℝ) (q : EuclideanSpace ℝ (Fin 3)) :\n    Module.End ℂ ((Fin N → EuclideanSpace ℝ (Fin 3)) → ℂ) :=\n  ∑ j : Fin N, ToliasOddMoment.shift j (hbar • q)\n\nnoncomputable def ToliasOddMoment.rhoDag {N : ℕ} (hbar : ℝ) (q : EuclideanSpace ℝ (Fin 3)) :\n    Module.End ℂ ((Fin N → EuclideanSpace ℝ (Fin 3)) → ℂ) :=\n  ∑ j : Fin N, ToliasOddMoment.shift j (-(hbar • q))\n\nnoncomputable def ToliasOddMoment.energy {N : ℕ} (m : ℝ)\n    (P : Fin N → EuclideanSpace ℝ (Fin 3)) : ℝ :=\n  ∑ j : Fin N, ‖P j‖ ^ 2 / (2 * m)\n\nnoncomputable def ToliasOddMoment.kinetic {N : ℕ} (m : ℝ) :\n    Module.End ℂ ((Fin N → EuclideanSpace ℝ (Fin 3)) → ℂ) :=\n  LinearMap.mulLeft ℂ (fun P => (ToliasOddMoment.energy m P : ℂ))\n\nnoncomputable def ToliasOddMoment.delta {N : ℕ} (m : ℝ)\n    (X : Module.End ℂ ((Fin N → EuclideanSpace ℝ (Fin 3)) → ℂ)) :\n    Module.End ℂ ((Fin N → EuclideanSpace ℝ (Fin 3)) → ℂ) :=\n  X * ToliasOddMoment.kinetic m - ToliasOddMoment.kinetic m * X\n\nnoncomputable def ToliasOddMoment.C {N : ℕ} (hbar m : ℝ) (q : EuclideanSpace ℝ (Fin 3))\n    (k ell : ℕ) : Module.End ℂ ((Fin N → EuclideanSpace ℝ (Fin 3)) → ℂ) :=\n  Bracket.bracket ((ToliasOddMoment.delta m)^[2 * k + 1 - ell] (ToliasOddMoment.rho (N := N) hbar q))\n    ((ToliasOddMoment.delta m)^[ell] (ToliasOddMoment.rhoDag (N := N) hbar q))\n\nnoncomputable def ToliasOddMoment.a (hbar m : ℝ) (q : EuclideanSpace ℝ (Fin 3)) : ℝ :=\n  hbar ^ 2 * ‖q‖ ^ 2 / (2 * m)\n\nnoncomputable def ToliasOddMoment.b {N : ℕ} (hbar m : ℝ) (q : EuclideanSpace ℝ (Fin 3))\n    (j : Fin N) (P : Fin N → EuclideanSpace ℝ (Fin 3)) : ℝ :=\n  (hbar / m) * ⟪q, P j⟫\n\nnoncomputable def ToliasOddMoment.F {N : ℕ} (hbar m : ℝ) (q : EuclideanSpace ℝ (Fin 3))\n    (k ell : ℕ) (P : Fin N → EuclideanSpace ℝ (Fin 3)) : ℝ :=\n  (-1 : ℝ) ^ ell * ∑ j : Fin N,\n    ((ToliasOddMoment.b hbar m q j P + ToliasOddMoment.a hbar m q) ^ (2 * k + 1) -\n     (ToliasOddMoment.b hbar m q j P - ToliasOddMoment.a hbar m q) ^ (2 * k + 1))\n\nnoncomputable def ToliasOddMoment.simultaneousRotation {N : ℕ}\n    (R : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3)))\n    (P : Fin N → EuclideanSpace ℝ (Fin 3)) : Fin N → EuclideanSpace ℝ (Fin 3) :=\n  fun j => R (P j)\n\ndef ToliasOddMoment.IsIsotropic {N : ℕ} (ν : Measure (Fin N → EuclideanSpace ℝ (Fin 3))) : Prop :=\n  ∀ R : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3)),\n    LinearMap.det R.toLinearEquiv.toLinearMap = 1 →\n    MeasurePreserving (ToliasOddMoment.simultaneousRotation R) ν ν\n\ndef ToliasOddMoment.FiniteTopMoment {N : ℕ} (ν : Measure (Fin N → EuclideanSpace ℝ (Fin 3)))\n    (k : ℕ) : Prop :=\n  ∀ j : Fin N, Integrable (fun P => ‖P j‖ ^ (2 * k)) ν\n\nnoncomputable def ToliasOddMoment.momentumMoment {N : ℕ}\n    (ν : Measure (Fin N → EuclideanSpace ℝ (Fin 3))) (i : ℕ) : ℝ :=\n  (N : ℝ)⁻¹ * ∑ j : Fin N, ∫ P, ‖P j‖ ^ (2 * i) ∂ν\n\nnoncomputable def ToliasOddMoment.prefactor (N k ell : ℕ) (hbar : ℝ) : ℂ :=\n  (-1 : ℂ) ^ (k + ell + 1) * (hbar / (2 * N) : ℂ) * (Complex.I / hbar) ^ (2 * k + 2)\n\nnoncomputable def ToliasOddMoment.formula {N : ℕ} (hbar m : ℝ) (q : EuclideanSpace ℝ (Fin 3))\n    (ν : Measure (Fin N → EuclideanSpace ℝ (Fin 3))) (k : ℕ) : ℝ :=\n  (hbar * ‖q‖ ^ 2 / (2 * m)) ^ (2 * k + 1) / (2 * k + 2) *\n    ∑ i ∈ Finset.range (k + 1),\n      ((2 * k + 2).choose (2 * i + 1) : ℝ) * (2 / (hbar * ‖q‖)) ^ (2 * i) *\n        ToliasOddMoment.momentumMoment ν i\n\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ), 1 ≤ N → ∀ (hbar m : ℝ), 0 < hbar → 0 < m →\n  ∀ (q : EuclideanSpace ℝ (Fin 3)), q ≠ 0 → ∀ (k ell : ℕ), ell ≤ 2 * k + 1 →\n    ToliasOddMoment.C (N := N) hbar m q k ell =\n      LinearMap.mulLeft ℂ (fun P => (ToliasOddMoment.F hbar m q k ell P : ℂ)) ∧\n    ∀ (ν : Measure (Fin N → EuclideanSpace ℝ (Fin 3))), IsProbabilityMeasure ν →\n      ToliasOddMoment.IsIsotropic ν → ToliasOddMoment.FiniteTopMoment ν k →\n      ToliasOddMoment.prefactor N k ell hbar *\n          (∫ P, ToliasOddMoment.F hbar m q k ell P ∂ν : ℝ) =\n        (ToliasOddMoment.formula hbar m q ν k : ℂ)\n",
+    "state": "preparing",
+    "target_digest": "b35b0b9e8c1e3a2d90b1eb8bf0787fdc5df3d6d112c8fe138bc0f3573c7953d2"
+  },
+  "target_id": "proposition"
+}
